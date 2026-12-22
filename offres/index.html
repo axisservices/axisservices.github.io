@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offres et articles — AXIS SERVICES</title>
+<meta name="description" content="Bourses d&#x27;études, abonnements numériques, promotions et conseils : les annonces d&#x27;AXIS SERVICES, Kherrata, Béjaïa.">
+<meta property="og:title" content="Offres et articles">
+<meta property="og:description" content="Bourses d&#x27;études, abonnements numériques, promotions et conseils : les annonces d&#x27;AXIS SERVICES, Kherrata, Béjaïa.">
+<meta property="og:image" content="https://axisservices.github.io/apercu-reseaux.png">
+<meta property="og:url" content="https://axisservices.github.io/offres/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://axisservices.github.io/offres/">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="haut">
+  <div class="conteneur">
+    <a href="../index.html"><img src="../logo-axis.png" alt="AXIS SERVICES, accueil"></a>
+    <nav class="menu">
+      <a href="../index.html#services">Services</a>
+      <a class="garde" href="index.html">Offres</a>
+      <a href="../index.html#tcf-prep">AXIS Français</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/213540079328" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+<main class="conteneur">
+  <div class="titre-page">
+    <h1>Offres et articles</h1>
+    <p>Bourses d'études, abonnements numériques, promotions et conseils.</p>
+    
+  </div>
+  <div class="liste-offres">
+<a class="offre" data-cat="Bourses d&#x27;études" href="bourse-chine-examen-csca.html">
+  <span class="meta"><span class="cat">Bourses d&#x27;études</span><span>22 décembre 2026</span><span class="limite" data-fin="2027-01-06">Jusqu'au 6 janvier 2027</span></span>
+  <h3>Étudier en Chine avec une bourse : l&#x27;examen CSCA expliqué</h3>
+  <p>Prochain examen les 23 et 24 janvier 2027, inscriptions à partir du 30 décembre. Matières, prix, matériel et bourses ouvertes aux Algériens.</p>
+  <span class="lire">Lire l'article</span>
+</a>
+  </div>
+</main>
+<footer>
+  <div class="conteneur">
+    <div>© AXIS SERVICES — Cité Carrière, Kherrata, Béjaïa</div>
+    <div><a href="https://wa.me/213540079328" target="_blank" rel="noopener">WhatsApp 0540 07 93 28</a> · <a href="mailto:off.axis.services@gmail.com">off.axis.services@gmail.com</a></div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.limite').forEach(function(x){if(new Date(x.dataset.fin+'T23:59:59')<new Date()){x.textContent='Date limite passée';x.classList.add('passe')}});
+</script>
+<script>
+document.querySelectorAll('.filtres button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.filtres button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  document.querySelectorAll('.offre').forEach(function(o){o.hidden=b.dataset.f&&o.dataset.cat!==b.dataset.f});
+}});
+</script>
+</body>
+</html>
