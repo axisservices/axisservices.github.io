@@ -30,9 +30,9 @@
 </header>
 <main>
 <article class="page">
-  <a class="retour" href="index.html">Toutes les offres</a>
+  <div class="haut-article"><a class="retour" href="index.html">Toutes les offres</a></div>
   <h1>Étudier en Chine avec une bourse : l&#x27;examen CSCA expliqué</h1>
-  <div class="meta"><span class="cat">Bourses d&#x27;études</span><span>22 décembre 2026</span><span class="limite" data-fin="2027-01-06">Jusqu'au 6 janvier 2027</span></div>
+  <div class="meta"><span class="cat">Études et bourses</span><span>22 décembre 2026</span><span class="limite" data-fin="2027-01-06" data-passe="Date limite passée">Jusqu'au 6 janvier 2027</span></div>
   <p class="chapo">Prochain examen les 23 et 24 janvier 2027, inscriptions à partir du 30 décembre. Matières, prix, matériel et bourses ouvertes aux Algériens.</p>
   
 <p>La Chine propose des bourses aux étudiants étrangers. Pour entrer en <b>licence</b> dans une université chinoise, un examen compte de plus en plus : la <b>CSCA</b>. Voici ce qu&#x27;il faut savoir avant de vous inscrire.</p>
@@ -66,7 +66,7 @@
 <p>Informations vérifiées le 22 décembre 2026. Les dates peuvent changer : contrôlez-les sur le site officiel avant de vous inscrire. AXIS SERVICES est indépendant de la CSCA et du gouvernement chinois.</p>
   <div class="appel">
     <h2>Une question ? Écrivez-nous.</h2>
-    <p>AXIS SERVICES, Cité Carrière, Kherrata. WhatsApp : 0540 07 93 28</p>
+    <p>AXIS SERVICES, Cité Carrière, Kherrata. WhatsApp : <bdi dir="ltr">0540 07 93 28</bdi></p>
     <div class="actions">
       <a class="btn btn-wa" href="https://wa.me/213540079328?text=Bonjour%20AXIS%20SERVICES%2C%20je%20vous%20%C3%A9cris%20au%20sujet%20de%20%3A%20%C3%89tudier%20en%20Chine%20avec%20une%20bourse%20%3A%20l%27examen%20CSCA%20expliqu%C3%A9" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a>
       <a class="btn btn-contour" href="https://wa.me/?text=%C3%89tudier%20en%20Chine%20avec%20une%20bourse%20%3A%20l%27examen%20CSCA%20expliqu%C3%A9%20https%3A//axisservices.github.io/offres/bourse-chine-examen-csca.html" target="_blank" rel="noopener">Partager l'article</a>
@@ -76,12 +76,12 @@
 </main>
 <footer>
   <div class="conteneur">
-    <div>© AXIS SERVICES — Cité Carrière, Kherrata, Béjaïa</div>
-    <div><a href="https://wa.me/213540079328" target="_blank" rel="noopener">WhatsApp 0540 07 93 28</a> · <a href="mailto:off.axis.services@gmail.com">off.axis.services@gmail.com</a></div>
+    <div dir="ltr">© AXIS SERVICES — Cité Carrière, Kherrata, Béjaïa</div>
+    <div dir="ltr"><a href="https://wa.me/213540079328" target="_blank" rel="noopener">WhatsApp 0540 07 93 28</a> · <a href="mailto:off.axis.services@gmail.com">off.axis.services@gmail.com</a></div>
   </div>
 </footer>
 <script>
-document.querySelectorAll('.limite').forEach(function(x){if(new Date(x.dataset.fin+'T23:59:59')<new Date()){x.textContent='Date limite passée';x.classList.add('passe')}});
+document.querySelectorAll('.limite').forEach(function(x){if(new Date(x.dataset.fin+'T23:59:59')<new Date()){x.textContent=x.dataset.passe;x.classList.add('passe')}});
 </script>
 </body>
 </html>

@@ -103,19 +103,19 @@
 
   /* Offres (fiches fabriquées par outils/generer.py) */
   .liste-offres { display: grid; gap: 14px; margin: 0 0 20px; }
-  .offre {
-    display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: center; background: var(--blanc);
-    border: 1px solid var(--trait); border-radius: 14px; padding: 22px 24px; text-decoration: none; color: var(--encre);
-  }
+  .offre { display: grid; gap: 6px; background: var(--blanc); border: 1px solid var(--trait); border-radius: 14px; padding: 22px 24px; position: relative; }
   .offre:hover { border-color: var(--bleu); }
+  .offre h3 a { color: var(--encre); text-decoration: none; }
+  .offre h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .offre:hover h3 a { color: var(--bleu); }
+  .offre .arabe { position: relative; z-index: 1; justify-self: end; font-weight: 600; line-height: 1.8; padding: 4px 0; }
   .offre .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 14px; color: var(--gris); }
   .offre .cat { background: var(--bleu-clair); color: var(--bleu); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
   .offre .limite { color: #8a3b00; font-weight: 600; }
   .offre .limite.passe { color: var(--gris); }
-  .offre h3 { grid-column: 1; margin: 0; font-size: 20px; line-height: 1.3; }
-  .offre p { grid-column: 1; margin: 0; color: var(--gris); }
-  .offre .lire { grid-column: 2; grid-row: 1 / span 3; color: var(--bleu); font-weight: 700; white-space: nowrap; }
-  @media (max-width: 760px) { .offre { grid-template-columns: 1fr; padding: 18px; } .offre .lire { grid-column: 1; grid-row: auto; } }
+  .offre h3 { margin: 0; font-size: 20px; line-height: 1.3; }
+  .offre p { margin: 0; color: var(--gris); }
+  @media (max-width: 760px) { .offre { padding: 18px; } }
 
   /* Vision */
   .vision { background: var(--blanc); border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
@@ -197,15 +197,38 @@
   <div class="conteneur">
     <div class="trait-bleu"></div>
     <h2>Offres et articles</h2>
-    <p class="intro">Bourses d'études, abonnements numériques, promotions et conseils.</p>
+    <p class="intro">Études, bourses, abonnements numériques, promotions et conseils.</p>
     <div class="liste-offres">
 <!-- OFFRES:DEBUT -->
-<a class="offre" data-cat="Bourses d&#x27;études" href="offres/bourse-chine-examen-csca.html">
-  <span class="meta"><span class="cat">Bourses d&#x27;études</span><span>22 décembre 2026</span><span class="limite" data-fin="2027-01-06">Jusqu'au 6 janvier 2027</span></span>
-  <h3>Étudier en Chine avec une bourse : l&#x27;examen CSCA expliqué</h3>
+<div class="offre" data-cat="Études et bourses">
+  <span class="meta"><span class="cat">Études et bourses</span><span>22 décembre 2026</span><span class="limite" data-fin="2027-01-15" data-passe="Date limite passée">Jusqu'au 15 janvier 2027</span></span>
+  <h3><a href="offres/paris-saclay-etudiants-algeriens.html">Étudier à Paris-Saclay depuis l&#x27;Algérie : la procédure 2027</a></h3>
+  <p>Licence, BUT ou master : quelle plateforme utiliser, avant quelle date et à quel prix. Le délai Campus France est reporté au 15 janvier 2027.</p>
+  <a class="arabe" dir="rtl" lang="ar-DZ" href="offres/paris-saclay-etudiants-algeriens-darija.html">بالدارجة: كيفاش تقرا في جامعة Paris-Saclay من الجزائر: الخطوات تاع 2027</a>
+</div>
+<div class="offre" data-cat="Études et bourses">
+  <span class="meta"><span class="cat">Études et bourses</span><span>22 décembre 2026</span><span class="limite" data-fin="2027-03-11" data-passe="Date limite passée">Jusqu'au 11 mars 2027</span></span>
+  <h3><a href="offres/parcoursup-bac-algerien.html">Parcoursup avec un bac algérien : qui doit s&#x27;inscrire, et quand ?</a></h3>
+  <p>BTS, classe préparatoire ou DCG : Parcoursup ouvre le 18 janvier 2027. Pour la licence, la procédure est différente. Voici comment ne pas se tromper.</p>
+  <a class="arabe" dir="rtl" lang="ar-DZ" href="offres/parcoursup-bac-algerien-darija.html">بالدارجة: Parcoursup بالباك الجزائري: شكون لازم يسجل، ووقتاش؟</a>
+</div>
+<div class="offre" data-cat="Conseils et actualités">
+  <span class="meta"><span class="cat">Conseils et actualités</span><span>22 décembre 2026</span></span>
+  <h3><a href="offres/quel-tcf-choisir.html">Quel TCF passer pour la France ou le Canada ?</a></h3>
+  <p>TCF Tout Public, TCF avec épreuve écrite ou TCF Canada : le bon test selon votre projet, le niveau demandé et un plan pour vous préparer.</p>
+  <a class="arabe" dir="rtl" lang="ar-DZ" href="offres/quel-tcf-choisir-darija.html">بالدارجة: واش من TCF تجوز لفرنسا ولا لكندا؟</a>
+</div>
+<div class="offre" data-cat="Abonnements numériques">
+  <span class="meta"><span class="cat">Abonnements numériques</span><span>22 décembre 2026</span></span>
+  <h3><a href="offres/abonnements-numeriques.html">ChatGPT, CapCut, Adobe : quel abonnement choisir, et comment payer depuis l&#x27;Algérie ?</a></h3>
+  <p>Études, vidéos, design ou travail : l&#x27;outil utile pour chaque besoin, et les questions à poser avant de payer un abonnement.</p>
+  <a class="arabe" dir="rtl" lang="ar-DZ" href="offres/abonnements-numeriques-darija.html">بالدارجة: ChatGPT، CapCut، Adobe: واش من اشتراك تختار، وكيفاش تخلص من الجزائر؟</a>
+</div>
+<div class="offre" data-cat="Études et bourses">
+  <span class="meta"><span class="cat">Études et bourses</span><span>22 décembre 2026</span><span class="limite" data-fin="2027-01-06" data-passe="Date limite passée">Jusqu'au 6 janvier 2027</span></span>
+  <h3><a href="offres/bourse-chine-examen-csca.html">Étudier en Chine avec une bourse : l&#x27;examen CSCA expliqué</a></h3>
   <p>Prochain examen les 23 et 24 janvier 2027, inscriptions à partir du 30 décembre. Matières, prix, matériel et bourses ouvertes aux Algériens.</p>
-  <span class="lire">Lire l'article</span>
-</a>
+</div>
 <!-- OFFRES:FIN -->
     </div>
     <a class="btn btn-contour" href="offres/index.html">Toutes les offres</a>
@@ -374,7 +397,7 @@
   </div>
 </footer>
 <script>
-document.querySelectorAll('.limite').forEach(function(x){if(new Date(x.dataset.fin+'T23:59:59')<new Date()){x.textContent='Date limite passée';x.classList.add('passe')}});
+document.querySelectorAll('.limite').forEach(function(x){if(new Date(x.dataset.fin+'T23:59:59')<new Date()){x.textContent=x.dataset.passe;x.classList.add('passe')}});
 </script>
 
 </body>
