@@ -11,371 +11,196 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-  :root {
-    --bleu: #0b2a78;
-    --bleu-clair: #e8edf8;
-    --encre: #111418;
-    --gris: #5b6472;
-    --trait: #dde2ea;
-    --fond: #f6f8fb;
-    --blanc: #ffffff;
-    --vert-wa: #1fa855;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    color: var(--encre); background: var(--fond); line-height: 1.55; font-size: 16px;
-  }
-  a { color: var(--bleu); }
-  .conteneur { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
-  /* En-tête */
-  header.haut { background: var(--blanc); border-bottom: 1px solid var(--trait); position: sticky; top: 0; z-index: 10; }
-  header.haut .conteneur { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-  header.haut img { height: 34px; display: block; }
-  nav.menu { display: flex; gap: 22px; }
-  nav.menu a { color: var(--encre); text-decoration: none; font-weight: 600; font-size: 15px; }
-  nav.menu a:hover { color: var(--bleu); }
-  @media (max-width: 900px) { nav.menu a:not(.garde) { display: none; } }
-
-  /* Boutons */
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px;
-    font-weight: 700; text-decoration: none; font-size: 15px; border: 2px solid transparent;
-  }
-  .btn-wa { background: var(--vert-wa); color: #fff; }
-  .btn-wa:hover { filter: brightness(0.94); }
-  .btn-bleu { background: var(--bleu); color: #fff; }
-  .btn-contour { border-color: var(--bleu); color: var(--bleu); background: var(--blanc); }
-  .btn svg { width: 20px; height: 20px; flex: none; }
-
-  /* Accueil */
-  .accueil { background: var(--blanc); padding: 64px 0 56px; border-bottom: 1px solid var(--trait); }
-  .accueil .conteneur { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
-  .accueil h1 { font-size: 40px; line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.5px; }
-  .accueil h1 span { color: var(--bleu); }
-  .accueil p.slogan { font-size: 18px; color: var(--gris); margin: 0 0 26px; max-width: 34em; }
-  .accueil .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .accueil .logo-grand { width: 100%; max-width: 420px; justify-self: center; }
-  .accueil .lieu { margin-top: 22px; color: var(--gris); font-size: 15px; }
-  @media (max-width: 760px) {
-    .accueil { padding: 36px 0; }
-    .accueil .conteneur { grid-template-columns: 1fr; }
-    .accueil .logo-grand { order: -1; max-width: 280px; }
-    .accueil h1 { font-size: 30px; }
-  }
-
-  /* Sections */
-  section { padding: 56px 0; scroll-margin-top: 64px; }
-  section h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.3px; }
-  section .intro { color: var(--gris); margin: 0 0 28px; max-width: 46em; }
-  .trait-bleu { width: 56px; height: 5px; background: var(--bleu); margin-bottom: 18px; }
-
-  .grille { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; } }
-  .carte { background: var(--blanc); border: 1px solid var(--trait); border-radius: 14px; padding: 24px; }
-  .carte h3 { margin: 0 0 4px; font-size: 20px; display: flex; gap: 10px; align-items: center; }
-  .carte .num {
-    flex: none; width: 32px; height: 32px; border-radius: 8px; background: var(--bleu); color: #fff;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
-  }
-  .carte p.desc { color: var(--gris); margin: 6px 0 14px; font-size: 15px; }
-  .carte h4 { margin: 14px 0 6px; font-size: 15px; color: var(--bleu); }
-  .carte ul { margin: 0; padding-left: 18px; }
-  .carte li { margin: 2px 0; font-size: 15px; }
-  .etiquettes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .etiquettes li {
-    background: var(--bleu-clair); color: var(--bleu); padding: 4px 10px; border-radius: 999px;
-    font-size: 14px; font-weight: 600; margin: 0;
-  }
-
-  /* Produit */
-  .produit { background: var(--bleu); color: #fff; border-radius: 16px; padding: 32px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
-  .produit h3 { margin: 0 0 8px; font-size: 24px; }
-  .produit p { margin: 0 0 14px; color: #dfe6f6; }
-  .produit ul { margin: 0; padding-left: 18px; color: #fff; }
-  .produit li { margin: 3px 0; }
-  .produit .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-  .produit .btn-contour { background: transparent; color: #fff; border-color: #fff; }
-  @media (max-width: 760px) { .produit { grid-template-columns: 1fr; padding: 24px; } }
-
-  /* Offres (fiches fabriquées par outils/generer.py) */
-  .liste-offres { display: grid; gap: 14px; margin: 0 0 20px; }
-  .offre { display: grid; gap: 6px; background: var(--blanc); border: 1px solid var(--trait); border-radius: 14px; padding: 22px 24px; position: relative; }
-  .offre:hover { border-color: var(--bleu); }
-  .offre h3 a { color: var(--encre); text-decoration: none; }
-  .offre h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
-  .offre:hover h3 a { color: var(--bleu); }
-  .offre .arabe { position: relative; z-index: 1; justify-self: end; font-weight: 600; line-height: 1.8; padding: 4px 0; }
-  .offre .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 14px; color: var(--gris); }
-  .offre .cat { background: var(--bleu-clair); color: var(--bleu); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
-  .offre .limite { color: #8a3b00; font-weight: 600; }
-  .offre .limite.passe { color: var(--gris); }
-  .offre h3 { margin: 0; font-size: 20px; line-height: 1.3; }
-  .offre p { margin: 0; color: var(--gris); }
-  @media (max-width: 760px) { .offre { padding: 18px; } }
-
-  /* Rubriques et formations (blocs fabriqués par outils/generer.py) */
-  .rubriques, .cours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
-  .rubrique { display: grid; gap: 6px; align-content: start; background: var(--blanc); border: 1px solid var(--trait); border-radius: 14px; padding: 22px 24px; text-decoration: none; }
-  .rubrique:hover { border-color: var(--bleu); }
-  .rubrique svg { width: 34px; height: 34px; color: var(--bleu); }
-  .rubrique b { font-size: 20px; line-height: 1.3; color: var(--encre); }
-  .rubrique:hover b { color: var(--bleu); }
-  .rubrique span { color: var(--gris); }
-  .cours { margin: 0 0 20px; }
-  .cours div { background: var(--blanc); border: 1px solid var(--trait); border-radius: 14px; padding: 20px 22px; }
-  .cours h3 { margin: 0 0 4px; font-size: 18px; color: var(--bleu); }
-  .cours p { margin: 0; color: var(--gris); }
-
-  /* Vision */
-  .vision { background: var(--blanc); border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
-  .vision blockquote { margin: 0; font-size: 22px; font-weight: 600; max-width: 40em; }
-  .vision .signature { margin-top: 12px; color: var(--bleu); font-weight: 700; }
-
-  /* Contact */
-  .reseaux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 760px) { .reseaux { grid-template-columns: 1fr; } }
-  .reseau {
-    display: flex; align-items: center; gap: 14px; background: var(--blanc); border: 1px solid var(--trait);
-    border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--encre);
-  }
-  .reseau:hover { border-color: var(--bleu); }
-  .reseau .ico {
-    width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-    color: #fff; flex: none;
-  }
-  .reseau .ico svg { width: 22px; height: 22px; }
-  .reseau b { display: block; font-size: 15px; }
-  .reseau span { color: var(--gris); font-size: 14px; overflow-wrap: anywhere; }
-  .adresse { margin-top: 22px; color: var(--gris); }
-
-  footer { background: var(--encre); color: #aeb6c2; padding: 28px 0; font-size: 14px; }
-  footer .conteneur { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-  footer a { color: #fff; }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600..800&amp;display=swap">
+<link rel="stylesheet" href="offres/style.css?v=f42a246d">
 </head>
 <body>
 
 <header class="haut">
   <div class="conteneur">
-    <a href="#"><img src="logo-axis.png" alt="AXIS SERVICES"></a>
-    <nav class="menu">
-      <a href="#a-propos">À propos</a>
-      <a href="#services">Services</a>
-      <a class="garde" href="offres/index.html">Offres</a>
-      <a href="#formations">Formations</a>
-      <a href="#tcf-prep">AXIS Français</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <a href="#"><img src="logo-axis.png" alt="AXIS SERVICES" width="98" height="38"></a>
+    <nav class="menu" aria-label="Menu"><a href="offres/index.html">Offres</a><a href="offres/formations.html">Formations</a><a href="#services">Services</a><a href="#tcf-prep">AXIS Français</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a></nav>
     <a class="btn btn-wa" href="https://wa.me/213540079328" target="_blank" rel="noopener">WhatsApp</a>
+    <details class="menu-mobile"><summary aria-label="Ouvrir le menu"><i></i></summary><nav aria-label="Menu"><a href="offres/index.html">Offres</a><a href="offres/formations.html">Formations</a><a href="#services">Services</a><a href="#tcf-prep">AXIS Français</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a></nav></details>
   </div>
 </header>
 
+<main>
 <div class="accueil">
   <div class="conteneur">
     <div>
-      <h1>Votre monde numérique, <span>simplifié.</span></h1>
-      <p class="slogan">Solutions numériques, services informatiques et démarches en ligne : AXIS SERVICES vous
+      <h1>Votre monde numérique, simplifié.</h1>
+      <p class="slogan">Solutions numériques, services informatiques et démarches en ligne : AXIS SERVICES vous
         accompagne, que vous soyez étudiant, particulier, entrepreneur ou entreprise.</p>
+      <p class="darija" dir="rtl" lang="ar-DZ">القراية في الخارج، الفيزا، الإعلام الآلي والأوراق: نعاونوك خطوة بخطوة.</p>
       <div class="actions">
-        <a class="btn btn-wa" href="https://wa.me/213540079328" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
-          0540 07 93 28
-        </a>
-        <a class="btn btn-contour" href="#services">Nos services</a>
+        <a class="btn btn-wa" href="https://wa.me/213540079328" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Écrire au 0540 07 93 28</a>
       </div>
-      <p class="lieu">📍 Kherrata, Béjaïa — Algérie</p>
+      <p class="lieu">Cité Carrière, Kherrata, Béjaïa</p>
     </div>
-    <img class="logo-grand" src="logo-axis.png" alt="Logo AXIS SERVICES">
+    <div class="besoins">
+      <h2>De quoi avez-vous besoin ?</h2>
+      <ul><li><a href="offres/index.html#etudes">Étudier à l'étranger<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="offres/index.html#visas">Préparer un visa<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="offres/index.html#tests">Réussir un test de langue<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="offres/formations.html">Apprendre à utiliser l'IA<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="#service-web">Créer un site web<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="#service-impression">Imprimer ou scanner un document<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul>
+    </div>
   </div>
 </div>
 
-<section id="a-propos">
+<section class="bloc" id="offres">
   <div class="conteneur">
-    <div class="trait-bleu"></div>
-    <h2>À propos</h2>
-    <p class="intro"><b>AXIS SERVICES</b> est un prestataire de services numériques et informatiques basé en
-      Algérie. Nous aidons les particuliers, les étudiants, les entrepreneurs et les entreprises à utiliser les
-      technologies numériques, à simplifier leurs démarches administratives et à construire une présence en ligne
-      solide.</p>
-    <p class="intro" style="margin-top:-12px">Notre mission : rendre la technologie, les services numériques et les
-      démarches administratives plus accessibles, grâce à l'innovation, à la fiabilité et à un accompagnement
-      personnalisé.</p>
-  </div>
-</section>
-
-<section id="offres" style="padding-top:0">
-  <div class="conteneur">
-    <div class="trait-bleu"></div>
-    <h2>Offres et articles</h2>
-    <p class="intro">Études, bourses, visas, volontariat, abonnements numériques, promotions et conseils.</p>
+    <div class="bloc-tete">
+      <div><h2>Offres et articles</h2><p>Études, bourses, visas, volontariat, abonnements numériques, promotions et conseils.</p></div>
+      <a class="btn btn-contour" href="offres/index.html">Toutes les offres<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
     <div class="liste-offres">
 <!-- OFFRES:DEBUT -->
 <div class="offre" data-cat="Formations et apprentissage">
+  <div class="couv c-formations v2" aria-hidden="true"><b style="--n:4">IA</b></div>
+  <div class="offre-texte">
   <span class="meta"><span class="cat">Formations et apprentissage</span><span>22 décembre 2026</span></span>
-  <h3><a href="offres/apprendre-ia-gratuitement.html">Apprendre l&#x27;intelligence artificielle gratuitement : par où commencer ?</a></h3>
+  <h3><a href="offres/apprendre-ia-gratuitement.html">Apprendre l&#x27;intelligence artificielle gratuitement : par où commencer ?</a></h3>
   <p>4 cours gratuits, un plan de 4 semaines et une méthode simple pour bien parler à une IA, même si vous partez de zéro.</p>
-  <a class="arabe" dir="rtl" lang="ar-DZ" href="offres/apprendre-ia-gratuitement-darija.html">بالدارجة: تعلّم الذكاء الاصطناعي باطل: منين تبدا؟</a>
+  <a class="arabe" lang="ar-DZ" title="تعلّم الذكاء الاصطناعي باطل: منين تبدا؟" href="offres/apprendre-ia-gratuitement-darija.html">اقرا بالدارجة</a>
+  </div>
 </div>
 <div class="offre" data-cat="Accessoires électroniques">
+  <div class="couv c-accessoires v0" aria-hidden="true"><b style="--n:5">USB-C</b></div>
+  <div class="offre-texte">
   <span class="meta"><span class="cat">Accessoires électroniques</span><span>22 décembre 2026</span></span>
   <h3><a href="offres/choisir-chargeur-contrefacon.html">Bien choisir son chargeur et reconnaître une contrefaçon</a></h3>
-  <p>Watts, USB-C, câble, faux chargeurs : comment recharger vite et sans danger son téléphone ou son PC.</p>
-  <a class="arabe" dir="rtl" lang="ar-DZ" href="offres/choisir-chargeur-contrefacon-darija.html">بالدارجة: كيفاش تخيّر شارجور مليح وتعرف المقلّد</a>
+  <p>Watts, USB-C, câble, faux chargeurs : comment recharger vite et sans danger son téléphone ou son PC.</p>
+  <a class="arabe" lang="ar-DZ" title="كيفاش تخيّر شارجور مليح وتعرف المقلّد" href="offres/choisir-chargeur-contrefacon-darija.html">اقرا بالدارجة</a>
+  </div>
 </div>
 <div class="offre" data-cat="PC et smartphones">
+  <div class="couv c-pc v1" aria-hidden="true"><b style="--n:4">PC</b></div>
+  <div class="offre-texte">
   <span class="meta"><span class="cat">PC et smartphones</span><span>22 décembre 2026</span></span>
-  <h3><a href="offres/acheter-pc-portable-occasion.html">Acheter un PC portable d&#x27;occasion : 10 choses à vérifier avant de payer</a></h3>
-  <p>Batterie, disque, Windows 11, mot de passe caché : les 10 contrôles à faire devant le vendeur, en 15 minutes environ.</p>
-  <a class="arabe" dir="rtl" lang="ar-DZ" href="offres/acheter-pc-portable-occasion-darija.html">بالدارجة: تشري بي سي بورتابل مستعمل: 10 حوايج لازم تشوفهم قبل ما تخلص</a>
+  <h3><a href="offres/acheter-pc-portable-occasion.html">Acheter un PC portable d&#x27;occasion : 10 choses à vérifier avant de payer</a></h3>
+  <p>Batterie, disque, Windows 11, mot de passe caché : les 10 contrôles à faire devant le vendeur, en 15 minutes environ.</p>
+  <a class="arabe" lang="ar-DZ" title="تشري بي سي بورتابل مستعمل: 10 حوايج لازم تشوفهم قبل ما تخلص" href="offres/acheter-pc-portable-occasion-darija.html">اقرا بالدارجة</a>
+  </div>
 </div>
 <div class="offre" data-cat="Sport">
+  <div class="couv c-sport v1" aria-hidden="true"><b style="--n:5">Sport</b></div>
+  <div class="offre-texte">
   <span class="meta"><span class="cat">Sport</span><span>22 décembre 2026</span></span>
-  <h3><a href="offres/reprendre-le-sport.html">Reprendre le sport sans se blesser : un programme simple de 4 semaines</a></h3>
-  <p>3 séances par semaine, sans matériel et sans salle : comment recommencer doucement, et quand demander l&#x27;avis d&#x27;un médecin.</p>
-  <a class="arabe" dir="rtl" lang="ar-DZ" href="offres/reprendre-le-sport-darija.html">بالدارجة: كيفاش ترجع للرياضة بلا ما تتجرح: برنامج ساهل تاع 4 سمانات</a>
+  <h3><a href="offres/reprendre-le-sport.html">Reprendre le sport sans se blesser : un programme simple de 4 semaines</a></h3>
+  <p>3 séances par semaine, sans matériel et sans salle : comment recommencer doucement, et quand demander l&#x27;avis d&#x27;un médecin.</p>
+  <a class="arabe" lang="ar-DZ" title="كيفاش ترجع للرياضة بلا ما تتجرح: برنامج ساهل تاع 4 سمانات" href="offres/reprendre-le-sport-darija.html">اقرا بالدارجة</a>
+  </div>
 </div>
 <div class="offre" data-cat="Études et bourses">
+  <div class="couv c-etudes v2" aria-hidden="true"><b style="--n:6">Campus<br>France</b></div>
+  <div class="offre-texte">
   <span class="meta"><span class="cat">Études et bourses</span><span>22 décembre 2026</span></span>
-  <h3><a href="offres/entretien-campus-france-algerie.html">Entretien Campus France : les questions et comment y répondre</a></h3>
+  <h3><a href="offres/entretien-campus-france-algerie.html">Entretien Campus France : les questions et comment y répondre</a></h3>
   <p>Dates 2027, documents à apporter, questions fréquentes et méthode simple pour parler de votre projet sans réciter.</p>
-  <a class="arabe" dir="rtl" lang="ar-DZ" href="offres/entretien-campus-france-algerie-darija.html">بالدارجة: مقابلة Campus France: الأسئلة وكيفاش تجاوب عليهم</a>
+  <a class="arabe" lang="ar-DZ" title="مقابلة Campus France: الأسئلة وكيفاش تجاوب عليهم" href="offres/entretien-campus-france-algerie-darija.html">اقرا بالدارجة</a>
+  </div>
 </div>
 <div class="offre" data-cat="Conseils et actualités">
+  <div class="couv c-conseils v1" aria-hidden="true"><b style="--n:8">Stop<br>arnaques</b></div>
+  <div class="offre-texte">
   <span class="meta"><span class="cat">Conseils et actualités</span><span>22 décembre 2026</span></span>
-  <h3><a href="offres/arnaques-visa-bourse-etudes.html">Visa, bourse, études : 9 signes pour reconnaître une arnaque</a></h3>
-  <p>Visa garanti, faux rendez-vous, attestation sans examen : comment vérifier une agence avant de payer, et quoi faire si vous êtes victime.</p>
-  <a class="arabe" dir="rtl" lang="ar-DZ" href="offres/arnaques-visa-bourse-etudes-darija.html">بالدارجة: الفيزا، المنحة، القراية: 9 علامات باش تعرف النصاب</a>
+  <h3><a href="offres/arnaques-visa-bourse-etudes.html">Visa, bourse, études : 9 signes pour reconnaître une arnaque</a></h3>
+  <p>Visa garanti, faux rendez-vous, attestation sans examen : comment vérifier une agence avant de payer, et quoi faire si vous êtes victime.</p>
+  <a class="arabe" lang="ar-DZ" title="الفيزا، المنحة، القراية: 9 علامات باش تعرف النصاب" href="offres/arnaques-visa-bourse-etudes-darija.html">اقرا بالدارجة</a>
+  </div>
 </div>
 <!-- OFFRES:FIN -->
     </div>
-    <a class="btn btn-contour" href="offres/index.html">Toutes les offres</a>
   </div>
 </section>
 
 <!-- SECTIONS:DEBUT -->
-<section id="rubriques" style="padding-top:0">
+<section class="bloc" id="rubriques" style="padding-top:0">
   <div class="conteneur">
-    <div class="trait-bleu"></div>
-    <h2>Nos rubriques</h2>
-    <p class="intro">Des articles et des conseils simples, classés par sujet.</p>
+    <div class="bloc-tete"><div><h2>Nos rubriques</h2><p>Des articles et des conseils simples, classés par sujet.</p></div></div>
     <div class="rubriques">
-      <a class="rubrique" href="offres/sport.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4.5 3.3-1.7 5.2H9.200l-1.700-5.200z"/><path d="M12 3v4M20.500 9.300l-4 1M17.300 19l-2.500-3.500M6.700 19l2.500-3.500M3.500 9.300l4 1"/></svg>
-        <b>Sport</b><span>Actualités, conseils et idées pour bouger, suivre vos sports préférés et rester en forme.</span>
+      <a class="rubrique c-sport" href="offres/sport.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4.5 3.3-1.7 5.2H9.200l-1.700-5.200z"/><path d="M12 3v4M20.500 9.300l-4 1M17.300 19l-2.500-3.500M6.700 19l2.500-3.500M3.500 9.300l4 1"/></svg>
+        <b>Sport<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><span>Actualités, conseils et idées pour bouger, suivre vos sports préférés et rester en forme.</span>
       </a>
-      <a class="rubrique" href="offres/pc-smartphones.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.500"/><path d="M2 19h20"/></svg>
-        <b>PC et smartphones</b><span>Bien choisir son PC portable ou son smartphone, l&#x27;utiliser et l&#x27;entretenir, sans se faire avoir.</span>
+      <a class="rubrique c-pc" href="offres/pc-smartphones.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.500"/><path d="M2 19h20"/></svg>
+        <b>PC et smartphones<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><span>Bien choisir son PC portable ou son smartphone, l&#x27;utiliser et l&#x27;entretenir, sans se faire avoir.</span>
       </a>
-      <a class="rubrique" href="offres/accessoires-electroniques.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.500"/><rect x="17" y="14" width="4" height="6" rx="1.500"/></svg>
-        <b>Accessoires électroniques</b><span>Chargeurs, écouteurs, clés USB, câbles, souris : ce qui est utile, et ce qu&#x27;il faut éviter.</span>
+      <a class="rubrique c-accessoires" href="offres/accessoires-electroniques.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.500"/><rect x="17" y="14" width="4" height="6" rx="1.500"/></svg>
+        <b>Accessoires électroniques<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><span>Chargeurs, écouteurs, clés USB, câbles, souris : ce qui est utile, et ce qu&#x27;il faut éviter.</span>
       </a>
     </div>
   </div>
 </section>
 
-<section id="formations" style="padding-top:0">
+<section class="bloc teinte" id="formations">
   <div class="conteneur">
-    <div class="trait-bleu"></div>
-    <h2>Formations et apprentissage</h2>
-    <p class="intro">Apprendre le numérique, l&#x27;intelligence artificielle, la programmation et les langues, à votre rythme.</p>
-    <div class="cours">
-      <div><h3>Intelligence artificielle</h3><p>Comprendre l&#x27;IA et utiliser ses outils pour les études ou le travail.</p></div>
-      <div><h3>Rédaction de prompts</h3><p>Poser les bonnes questions à l&#x27;IA pour obtenir de meilleures réponses.</p></div>
-      <div><h3>Productivité numérique</h3><p>Organiser ses fichiers, ses documents et son temps avec les bons outils.</p></div>
-      <div><h3>Programmation et web</h3><p>Faire ses premiers pas en programmation et créer une première page web.</p></div>
-      <div><h3>Français et TCF</h3><p>Se préparer au test avec notre logiciel AXIS Français, sur PC Windows.</p></div>
+    <div class="bloc-tete"><div><h2>Formations et apprentissage</h2><p>Apprendre le numérique, l&#x27;intelligence artificielle, la programmation et les langues, à votre rythme.</p></div></div>
+    <div class="duo">
+      <div class="vedette sombre-bouton">
+        <h3>Utiliser l&#x27;intelligence artificielle au quotidien</h3>
+        <p>Un atelier pratique pour débuter, sur vos vrais besoins : études, recherche d&#x27;emploi ou commerce. Aucune connaissance technique n&#x27;est demandée.</p>
+        <ul class="infos"><li>4 séances de 2 heures</li><li>8 personnes au maximum</li><li>Débutants, 18 ans et plus</li><li>Cahier d&#x27;exercices compris</li></ul>
+        <a class="btn btn-clair" href="offres/formations.html">Voir l'atelier<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <ul class="themes">
+        <li><b>Intelligence artificielle</b><span>Comprendre l&#x27;IA et utiliser ses outils pour les études ou le travail.</span></li>
+        <li><b>Rédaction de prompts</b><span>Poser les bonnes questions à l&#x27;IA pour obtenir de meilleures réponses.</span></li>
+        <li><b>Productivité numérique</b><span>Organiser ses fichiers, ses documents et son temps avec les bons outils.</span></li>
+        <li><b>Programmation et web</b><span>Faire ses premiers pas en programmation et créer une première page web.</span></li>
+        <li><b>Français et TCF</b><span>Se préparer au test avec notre logiciel AXIS Français, sur PC Windows.</span></li>
+      </ul>
     </div>
-    <a class="btn btn-contour" href="offres/formations.html">Voir la section Formations</a>
   </div>
 </section>
 <!-- SECTIONS:FIN -->
 
-<section id="services" style="padding-top:0">
+<section class="bloc" id="services">
   <div class="conteneur">
-    <div class="trait-bleu"></div>
-    <h2>Nos services</h2>
-    <p class="intro">Démarches, études à l'étranger, sites web, design, impression et formation : un seul
-      interlocuteur pour tout ce qui est numérique.</p>
-
-    <div class="grille">
-      <div class="carte">
-        <h3><span class="num">1</span>Services numériques et administratifs</h3>
-        <p class="desc">Inscriptions en ligne, démarches administratives, candidatures d'études à l'international
-          et abonnements numériques.</p>
-        <h4>Études à l'étranger et candidatures</h4>
-        <ul class="etiquettes"><li>Campus France</li><li>Parcoursup</li><li>CampusArt</li><li>Universitaly (Italie)</li><li>Universités internationales</li><li>Bourses et financements</li><li>Accompagnement des candidatures</li></ul>
-        <h4>Visas et voyages</h4>
-        <ul><li>Visa touristique, étudiant, professionnel ou d'affaires</li><li>Prise de rendez-vous</li><li>Préparation du dossier et des documents</li></ul>
-        <h4>Préparation aux tests de langue</h4>
-        <ul><li>Préparation au TCF et à l'IELTS</li><li>Conseils pour apprendre une langue</li><li>Aide à l'inscription aux examens</li></ul>
-        <h4>Plateformes administratives algériennes</h4>
-        <ul class="etiquettes"><li>CNAS</li><li>CASNOS</li><li>AADL</li><li>ANEM</li><li>CNAC</li><li>CNRC</li><li>État civil</li><li>BaridiMob</li></ul>
-        <h4>Abonnements numériques</h4>
-        <ul class="etiquettes"><li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>CapCut Pro</li><li>Adobe Creative Cloud</li><li>Perplexity Pro</li><li>Coursera Plus</li><li>Autres outils</li></ul>
-      </div>
-
-      <div class="carte">
-        <h3><span class="num">2</span>Développement web et solutions numériques</h3>
-        <p class="desc">Des expériences numériques modernes pour lancer et développer votre activité en ligne.</p>
-        <ul>
-          <li>Création de sites web : vitrines, sites d'entreprise, pages d'atterrissage</li>
-          <li>Boutiques en ligne : WordPress, Shopify</li>
-          <li>Design UI/UX</li>
-          <li>Hébergement et nom de domaine</li>
-          <li>Référencement (SEO) et maintenance</li>
-          <li>Marketing digital et publicité sur les réseaux sociaux (Meta Ads, TikTok Ads)</li>
-        </ul>
-      </div>
-
-      <div class="carte">
-        <h3><span class="num">3</span>Informatique, cybercafé et impression</h3>
-        <p class="desc">Services pratiques de bureau, d'impression et de documents pour les particuliers, les
-          étudiants et les professionnels.</p>
-        <ul>
-          <li>Impression A4 et A3, couleur et noir et blanc</li>
-          <li>Cartes de visite, flyers, brochures, supports publicitaires</li>
-          <li>Design graphique et communication visuelle</li>
-          <li>Scan, photocopie et plastification</li>
-          <li>Mise en forme et préparation de documents</li>
-          <li>Accès ordinateur et Internet, assistance informatique</li>
-        </ul>
-      </div>
-
-      <div class="carte">
-        <h3><span class="num">4</span>Formation au numérique</h3>
-        <p class="desc">Développer vos compétences numériques et comprendre les technologies d'aujourd'hui.</p>
-        <ul>
-          <li>Formation à l'intelligence artificielle</li>
-          <li>Outils d'IA et rédaction de prompts</li>
-          <li>Productivité numérique</li>
-          <li>Initiation à la programmation et au développement web</li>
-          <li>Accompagnement et culture numérique</li>
-        </ul>
-        <h4>Nos domaines technologiques</h4>
-        <ul class="etiquettes"><li>Intelligence artificielle</li><li>Machine learning</li><li>Développement web</li><li>Génie logiciel</li><li>Automatisation</li><li>Cybersécurité</li><li>Transformation digitale</li></ul>
-      </div>
+    <div class="bloc-tete"><div><h2>Nos services</h2><p>Démarches, études à l'étranger, sites web, design, impression et formation : un seul
+      interlocuteur pour tout ce qui est numérique.</p></div></div>
+    <div class="services">
+      <details id="service-demarches" open>
+        <summary><h3>Services numériques et administratifs</h3><p>Inscriptions en ligne, démarches administratives, candidatures d'études à l'international et abonnements numériques.</p><i aria-hidden="true"></i></summary>
+        <div class="detail"><div><h4>Études à l'étranger et candidatures</h4><ul><li>Campus France</li><li>Parcoursup</li><li>CampusArt</li><li>Universitaly (Italie)</li><li>Universités internationales</li><li>Bourses et financements</li><li>Accompagnement des candidatures</li></ul></div><div><h4>Plateformes administratives algériennes</h4><ul><li>CNAS</li><li>CASNOS</li><li>AADL</li><li>ANEM</li><li>CNAC</li><li>CNRC</li><li>État civil</li><li>BaridiMob</li></ul></div><div><h4>Abonnements numériques</h4><ul><li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>CapCut Pro</li><li>Adobe Creative Cloud</li><li>Perplexity Pro</li><li>Coursera Plus</li><li>Autres outils</li></ul></div><div><h4>Visas et voyages</h4><ul><li>Visa touristique, étudiant, professionnel ou d'affaires</li><li>Prise de rendez-vous</li><li>Préparation du dossier et des documents</li></ul></div><div><h4>Préparation aux tests de langue</h4><ul><li>Préparation au TCF et à l'IELTS</li><li>Conseils pour apprendre une langue</li><li>Aide à l'inscription aux examens</li></ul></div></div>
+      </details>
+      <details id="service-web">
+        <summary><h3>Développement web et solutions numériques</h3><p>Des expériences numériques modernes pour lancer et développer votre activité en ligne.</p><i aria-hidden="true"></i></summary>
+        <div class="detail"><div><ul><li>Création de sites web : vitrines, sites d'entreprise, pages d'atterrissage</li><li>Boutiques en ligne : WordPress, Shopify</li><li>Design UI/UX</li></ul></div><div><ul><li>Hébergement et nom de domaine</li><li>Référencement (SEO) et maintenance</li><li>Marketing digital et publicité sur les réseaux sociaux (Meta Ads, TikTok Ads)</li></ul></div></div>
+      </details>
+      <details id="service-impression">
+        <summary><h3>Informatique, cybercafé et impression</h3><p>Services pratiques de bureau, d'impression et de documents pour les particuliers, les étudiants et les professionnels.</p><i aria-hidden="true"></i></summary>
+        <div class="detail"><div><ul><li>Impression A4 et A3, couleur et noir et blanc</li><li>Cartes de visite, flyers, brochures, supports publicitaires</li><li>Design graphique et communication visuelle</li></ul></div><div><ul><li>Scan, photocopie et plastification</li><li>Mise en forme et préparation de documents</li><li>Accès ordinateur et Internet, assistance informatique</li></ul></div></div>
+      </details>
+      <details id="service-formation">
+        <summary><h3>Formation au numérique</h3><p>Développer vos compétences numériques et comprendre les technologies d'aujourd'hui.</p><i aria-hidden="true"></i></summary>
+        <div class="detail"><div><h4>Ce que vous pouvez apprendre</h4><ul><li>Formation à l'intelligence artificielle</li><li>Outils d'IA et rédaction de prompts</li><li>Productivité numérique</li><li>Initiation à la programmation et au développement web</li><li>Accompagnement et culture numérique</li></ul></div><div><h4>Nos domaines technologiques</h4><ul><li>Intelligence artificielle</li><li>Machine learning</li><li>Développement web</li><li>Génie logiciel</li><li>Automatisation</li><li>Cybersécurité</li><li>Transformation digitale</li></ul></div></div>
+      </details>
     </div>
   </div>
 </section>
 
-<section id="tcf-prep" style="padding-top:0">
+<section class="bloc sombre" id="tcf-prep">
   <div class="conteneur">
-    <div class="trait-bleu"></div>
-    <h2>Notre logiciel : AXIS Français</h2>
-    <p class="intro">Conçu par AXIS SERVICES pour préparer le Test de connaissance du français.</p>
-    <div class="produit">
+    <div class="bloc-tete"><div><h2>Notre logiciel : AXIS Français</h2><p>Conçu par AXIS SERVICES pour préparer le Test de connaissance du français.</p></div></div>
+    <div class="logiciel">
       <div>
         <h3>Préparez le TCF chez vous, sans Internet</h3>
         <p>Logiciel pour Windows, livré sur clé USB, avec une licence à vie.</p>
+        <div class="chiffres"><div><b>200</b><span>examens blancs</span></div><div><b>32</b><span>fiches de révision</span></div><div><b>300</b><span>textes modèles</span></div></div>
+        <div class="actions">
+          <a class="btn btn-wa" href="https://wa.me/213540079328" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+          <a class="btn btn-contour" href="https://github.com/axisservices/tcf-prep-2" target="_blank" rel="noopener">Présentation du projet</a>
+        </div>
+      </div>
+      <div class="fenetre"><p>AXIS Français — Préparation au TCF</p><img src="axis-francais.webp" width="838" height="362" loading="lazy" alt="Écran d'accueil d'AXIS Français : quiz rapide, une seule épreuve, textes modèles, conseils et orientation"></div>
+    </div>
+    <details class="plus"><summary>Tout ce que contient le logiciel</summary>
         <ul>
-          <li>200 examens blancs : 100 TCF Tout Public, 50 TCF Canada et 50 TCF DAP</li>
-          <li>Préparation à l'entretien Campus France : questions fréquentes, fiche de projet et simulation</li>
+          <li>200 examens blancs : 100 TCF Tout Public, 50 TCF Canada et 50 TCF DAP</li>
+          <li>Préparation à l'entretien Campus France : questions fréquentes, fiche de projet et simulation</li>
           <li>Compréhension orale avec documents sonores, structures de la langue, compréhension écrite</li>
           <li>Expression écrite et orale avec grille d'auto-évaluation</li>
           <li>Score de 100 à 699, niveau A1 à C2 et NCLC</li>
@@ -384,72 +209,76 @@
           <li>300 textes modèles pour l'écrit et 300 guides de réponse pour l'oral</li>
           <li>Quiz, révision des erreurs, courbe de progression, conseils</li>
         </ul>
-        <div class="actions">
-          <a class="btn btn-wa" href="https://wa.me/213540079328" target="_blank" rel="noopener">Commander sur WhatsApp</a>
-          <a class="btn btn-contour" href="https://github.com/axisservices/tcf-prep-2" target="_blank" rel="noopener">Présentation du projet</a>
-        </div>
-      </div>
-      <div style="font-size:14px;color:#c9d3ec;align-self:end">
-        Les examens TCF Canada et DAP sont composés à partir de la même banque de questions que les examens Tout Public.
-        AXIS Français est un outil d'entraînement indépendant, sans lien avec Campus France, ni édité ni approuvé par France Éducation
-        international. Les notes affichées par le logiciel sont des estimations.
-      </div>
+    </details>
+    <p class="petit">Les examens TCF Canada et DAP sont composés à partir de la même banque de questions que les examens Tout Public.
+      AXIS Français est un outil d'entraînement indépendant, sans lien avec Campus France, ni édité ni approuvé par France Éducation
+      international. Les notes affichées par le logiciel sont des estimations.</p>
+  </div>
+</section>
+
+<section class="bloc apropos" id="a-propos">
+  <div class="conteneur duo">
+    <div>
+      <h2>Notre vision</h2>
+      <blockquote>Devenir un partenaire de confiance des services numériques en Algérie, en alliant technologie,
+        innovation, accessibilité et accompagnement humain.</blockquote>
+      <p class="signature">AXIS SERVICES — Your Digital World, Simplified.</p>
+    </div>
+    <div>
+      <p><b>AXIS SERVICES</b> est un prestataire de services numériques et informatiques basé en
+        Algérie. Nous aidons les particuliers, les étudiants, les entrepreneurs et les entreprises à utiliser les
+        technologies numériques, à simplifier leurs démarches administratives et à construire une présence en ligne
+        solide.</p>
+      <p>Notre mission : rendre la technologie, les services numériques et les
+        démarches administratives plus accessibles, grâce à l'innovation, à la fiabilité et à un accompagnement
+        personnalisé.</p>
     </div>
   </div>
 </section>
 
-<section class="vision">
+<section class="bloc contact" id="contact">
   <div class="conteneur">
-    <div class="trait-bleu"></div>
-    <h2>Notre vision</h2>
-    <blockquote>Devenir un partenaire de confiance des services numériques en Algérie, en alliant technologie,
-      innovation, accessibilité et accompagnement humain.</blockquote>
-    <div class="signature">AXIS SERVICES — Your Digital World, Simplified.</div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="conteneur">
-    <div class="trait-bleu"></div>
-    <h2>Contact et réseaux sociaux</h2>
-    <p class="intro">Écrivez-nous ou suivez-nous sur vos réseaux préférés.</p>
+    <h2 class="grand">Écrivez-nous sur WhatsApp</h2>
+    <a class="numero" href="https://wa.me/213540079328" target="_blank" rel="noopener">0540 07 93 28</a>
+    <p>Cité Carrière, Kherrata, Béjaïa — Algérie</p>
+    <p class="suivre">Vous pouvez aussi nous écrire ou nous suivre ici :</p>
     <div class="reseaux">
       <a class="reseau" href="https://wa.me/213540079328" target="_blank" rel="noopener">
-        <span class="ico" style="background:#1fa855"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
         <div><b>WhatsApp</b><span>0540 07 93 28</span></div>
       </a>
       <a class="reseau" href="mailto:off.axis.services@gmail.com">
-        <span class="ico" style="background:#ea4335"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         <div><b>Email</b><span>off.axis.services@<wbr>gmail.com</span></div>
       </a>
       <a class="reseau" href="https://t.me/axis_services" target="_blank" rel="noopener">
-        <span class="ico" style="background:#229ed9"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.3 2.9 10.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.3-1.5ZM9.5 14.2l-.4 4-1.4-4.6 10.6-6.7-8.8 7.3Z"/></svg></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.3 2.9 10.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.3-1.5ZM9.5 14.2l-.4 4-1.4-4.6 10.6-6.7-8.8 7.3Z"/></svg>
         <div><b>Telegram</b><span>@axis_services</span></div>
       </a>
       <a class="reseau" href="https://www.facebook.com/share/1DSZr1SwYz/" target="_blank" rel="noopener">
-        <span class="ico" style="background:#1877f2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2.1A22 22 0 0 0 14.6 2C12.2 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.6L17 8h-3Z"/></svg></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2.1A22 22 0 0 0 14.6 2C12.2 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.6L17 8h-3Z"/></svg>
         <div><b>Facebook</b><span>AXIS SERVICES</span></div>
       </a>
       <a class="reseau" href="https://www.instagram.com/off.axis.services" target="_blank" rel="noopener">
-        <span class="ico" style="background:#d62976"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
         <div><b>Instagram</b><span>@off.axis.services</span></div>
       </a>
       <a class="reseau" href="https://www.tiktok.com/@axis.services" target="_blank" rel="noopener">
-        <span class="ico" style="background:#111418"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.2 6.2 0 1 0 5.3 6.2V8.6a7.8 7.8 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7Z"/></svg></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.2 6.2 0 1 0 5.3 6.2V8.6a7.8 7.8 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7Z"/></svg>
         <div><b>TikTok</b><span>@axis.services</span></div>
       </a>
       <a class="reseau" href="https://www.linkedin.com/in/axis-services-5936b23a7" target="_blank" rel="noopener">
-        <span class="ico" style="background:#0a66c2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 8.5h3V21H3V8.5Zm5.5 0h2.9v1.7h.1a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.6 2 3.6 4.7V21h-3v-6.8c0-1.6 0-3.7-2.3-3.7s-2.6 1.8-2.6 3.6V21h-3V8.5Z"/></svg></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 8.5h3V21H3V8.5Zm5.5 0h2.9v1.7h.1a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.6 2 3.6 4.7V21h-3v-6.8c0-1.6 0-3.7-2.3-3.7s-2.6 1.8-2.6 3.6V21h-3V8.5Z"/></svg>
         <div><b>LinkedIn</b><span>AXIS SERVICES</span></div>
       </a>
       <a class="reseau" href="https://github.com/axisservices" target="_blank" rel="noopener">
-        <span class="ico" style="background:#24292f"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
         <div><b>GitHub</b><span>axisservices</span></div>
       </a>
     </div>
-    <p class="adresse">📍 Cité Carrière, Kherrata, Béjaïa — Algérie</p>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="conteneur">
@@ -459,6 +288,10 @@
 </footer>
 <script>
 document.querySelectorAll('.limite').forEach(function(x){if(new Date(x.dataset.fin+'T23:59:59')<new Date()){x.textContent=x.dataset.passe;x.classList.add('passe')}});
+var menu=document.querySelector('.menu-mobile');
+document.addEventListener('click',function(ev){if(menu.open&&(!menu.contains(ev.target)||ev.target.closest('.menu-mobile nav a')))menu.open=false});
+function ouvrir(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+addEventListener('hashchange',ouvrir);ouvrir();
 </script>
 
 </body>

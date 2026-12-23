@@ -13,43 +13,48 @@
 <link rel="canonical" href="https://axisservices.github.io/offres/pc-smartphones.html">
 <link rel="icon" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600..800&amp;display=swap">
+<link rel="stylesheet" href="style.css?v=f42a246d">
 </head>
 <body>
 <header class="haut">
   <div class="conteneur">
-    <a href="../index.html"><img src="../logo-axis.png" alt="AXIS SERVICES, accueil"></a>
-    <nav class="menu">
-      <a href="../index.html#services">Services</a>
-      <a class="garde" href="index.html">Offres</a>
-      <a href="formations.html">Formations</a>
-      <a href="../index.html#tcf-prep">AXIS Français</a>
-      <a href="../index.html#contact">Contact</a>
-    </nav>
+    <a href="../index.html"><img src="../logo-axis.png" alt="AXIS SERVICES, accueil" width="98" height="38"></a>
+    <nav class="menu" aria-label="Menu"><a href="index.html">Offres</a><a href="formations.html">Formations</a><a href="../index.html#services">Services</a><a href="../index.html#tcf-prep">AXIS Français</a><a href="../index.html#a-propos">À propos</a><a href="../index.html#contact">Contact</a></nav>
     <a class="btn btn-wa" href="https://wa.me/213540079328" target="_blank" rel="noopener">WhatsApp</a>
+    <details class="menu-mobile"><summary aria-label="Ouvrir le menu"><i></i></summary><nav aria-label="Menu"><a href="index.html">Offres</a><a href="formations.html">Formations</a><a href="../index.html#services">Services</a><a href="../index.html#tcf-prep">AXIS Français</a><a href="../index.html#a-propos">À propos</a><a href="../index.html#contact">Contact</a></nav></details>
   </div>
 </header>
-<main class="conteneur section">
-  <div class="titre-page">
+<main>
+<div class="bandeau">
+  <div class="conteneur">
     <h1>PC et smartphones</h1>
-    <p>Bien choisir son PC portable ou son smartphone, l&#x27;utiliser et l&#x27;entretenir, sans se faire avoir.</p>
-    <p class="darija" dir="rtl" lang="ar-DZ">كيفاش تخيّر البي سي ولا التيليفون اللي يصلح ليك.</p>
+    <p class="intro">Bien choisir son PC portable ou son smartphone, l&#x27;utiliser et l&#x27;entretenir, sans se faire avoir.</p>
+    <p class="intro darija" dir="rtl" lang="ar-DZ">كيفاش تخيّر البي سي ولا التيليفون اللي يصلح ليك.</p>
   </div>
+</div>
+<div class="conteneur section">
   
   <div class="liste-offres">
 <div class="offre" data-cat="PC et smartphones">
+  <div class="couv c-pc v1" aria-hidden="true"><b style="--n:4">PC</b></div>
+  <div class="offre-texte">
   <span class="meta"><span class="cat">PC et smartphones</span><span>22 décembre 2026</span></span>
-  <h3><a href="acheter-pc-portable-occasion.html">Acheter un PC portable d&#x27;occasion : 10 choses à vérifier avant de payer</a></h3>
-  <p>Batterie, disque, Windows 11, mot de passe caché : les 10 contrôles à faire devant le vendeur, en 15 minutes environ.</p>
-  <a class="arabe" dir="rtl" lang="ar-DZ" href="acheter-pc-portable-occasion-darija.html">بالدارجة: تشري بي سي بورتابل مستعمل: 10 حوايج لازم تشوفهم قبل ما تخلص</a>
+  <h3><a href="acheter-pc-portable-occasion.html">Acheter un PC portable d&#x27;occasion : 10 choses à vérifier avant de payer</a></h3>
+  <p>Batterie, disque, Windows 11, mot de passe caché : les 10 contrôles à faire devant le vendeur, en 15 minutes environ.</p>
+  <a class="arabe" lang="ar-DZ" title="تشري بي سي بورتابل مستعمل: 10 حوايج لازم تشوفهم قبل ما تخلص" href="acheter-pc-portable-occasion-darija.html">اقرا بالدارجة</a>
+  </div>
 </div>
   </div>
   <div class="appel">
-    <h2>Vous hésitez entre plusieurs modèles ?</h2>
-    <p>Donnez-nous votre budget et ce que vous voulez en faire : nous vous donnons notre avis.</p>
+    <h2>Vous hésitez entre plusieurs modèles ?</h2>
+    <p>Donnez-nous votre budget et ce que vous voulez en faire : nous vous donnons notre avis.</p>
     <div class="actions"><a class="btn btn-wa" href="https://wa.me/213540079328?text=Bonjour%20AXIS%20SERVICES%2C%20je%20vous%20%C3%A9cris%20au%20sujet%20de%20la%20section%20%C2%AB%20PC%20et%20smartphones%20%C2%BB%20%3A%20" target="_blank" rel="noopener">Demander un conseil</a></div>
   </div>
-  <div class="autres"><span>Voir aussi :</span><a href="sport.html">Sport</a><a href="accessoires-electroniques.html">Accessoires électroniques</a><a href="formations.html">Formations et apprentissage</a><a href="index.html">Toutes les offres</a></div>
+  <div class="autres"><span>Voir aussi :</span><a href="sport.html">Sport</a><a href="accessoires-electroniques.html">Accessoires électroniques</a><a href="formations.html">Formations et apprentissage</a><a href="index.html">Toutes les offres</a></div>
+</div>
 </main>
 <footer>
   <div class="conteneur">
@@ -59,6 +64,8 @@
 </footer>
 <script>
 document.querySelectorAll('.limite').forEach(function(x){if(new Date(x.dataset.fin+'T23:59:59')<new Date()){x.textContent=x.dataset.passe;x.classList.add('passe')}});
+var menu=document.querySelector('.menu-mobile');
+document.addEventListener('click',function(ev){if(menu.open&&!menu.contains(ev.target))menu.open=false});
 </script>
 </body>
 </html>
