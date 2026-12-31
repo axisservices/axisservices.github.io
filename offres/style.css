@@ -67,6 +67,20 @@ nav.menu a:hover, nav.menu a[aria-current] { border-color:var(--bleu); }
 @media (max-width:940px) { .accueil .conteneur { grid-template-columns:1fr; gap:62px; padding-block:52px 56px; } .besoins { margin-right:18px; } .besoins::before, .besoins::after { top:-22px; right:-18px; } .besoins::before { height:11px; } .besoins::after { width:11px; } }
 @media (max-width:560px) { .accueil .slogan { font-size:18px; } .besoins { padding:22px 20px 8px; } .besoins a { font-size:17px; } }
 
+/* Annonce du moment, sous le grand bandeau de l'accueil */
+.annonce { background:var(--jaune); overflow:hidden; }
+.annonce .conteneur { display:grid; grid-template-columns:.94fr 1.06fr; gap:56px; align-items:center; padding-block:60px; }
+.annonce .conteneur > * { min-width:0; }
+.annonce .voeu { margin:0 0 12px; font:750 22px/1.2 var(--titre); letter-spacing:-.01em; color:var(--bleu); }
+.annonce h2 { font-size:clamp(35px,4.6vw,58px); font-weight:800; letter-spacing:-.035em; line-height:1.07; }
+.annonce h2 ~ p { margin:18px 0 0; font-size:19px; max-width:30em; } .annonce h2 ~ p + p { margin-top:10px; }
+.annonce .actions { margin-top:26px; }
+.annonce img { width:100%; height:auto; }
+@media (max-width:940px) { .annonce .conteneur { grid-template-columns:1fr; gap:36px; padding-block:46px 50px; } .annonce img { max-width:620px; } }
+@media (max-width:560px) { .annonce h2 ~ p { font-size:18px; } }
+/* Une affiche a déjà son angle : on ne le dessine pas deux fois */
+.couv:has(img[src*="axis-francais"])::before, .couv:has(img[src*="axis-francais"])::after { display:none; }
+
 /* Blocs de la page d'accueil */
 .bloc { padding:88px 0; scroll-margin-top:60px; }
 .bloc.teinte { background:var(--pale); }
